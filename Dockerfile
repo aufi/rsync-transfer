@@ -1,6 +1,6 @@
 ######################################################################
 # Establish a common builder image for all golang-based images
-FROM docker.io/golang:1.25 AS golang-builder
+FROM docker.io/golang:1.26 AS golang-builder
 USER root
 WORKDIR /workspace
 # We don't vendor modules. Enforce that behavior
@@ -49,4 +49,3 @@ COPY --from=blockrsync-builder /workspace/rclone /usr/local/bin/rclone
 RUN /blockrsync --help && \
     rclone --version && \
     rsync --version
-
